@@ -21,11 +21,11 @@ jobs:
             runner: linux-arm64-build
     steps:
       - name: Checkout repository
-        uses: actions/checkout@v6.0.2
+        uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
 
       # The layer cache follows the runner (see hikari-systems/hs-ci-actions).
       - name: Build and push by digest
-        uses: hikari-systems/hs-ci-actions/docker-build@v1
+        uses: hikari-systems/hs-ci-actions/docker-build@bf8200335633b717a13b025d14ecf103ddf42e4e # v1.1.0
         with:
           image: ghcr.io/hikari-systems/${{ github.event.repository.name }}
           platform: ${{ matrix.platform }}
@@ -43,7 +43,7 @@ jobs:
     needs: build
     steps:
       - name: Merge the platform digests and tag the image
-        uses: hikari-systems/hs-ci-actions/merge-manifest@v1
+        uses: hikari-systems/hs-ci-actions/merge-manifest@bf8200335633b717a13b025d14ecf103ddf42e4e # v1.1.0
         with:
           image: ghcr.io/hikari-systems/${{ github.event.repository.name }}
           registry-token: ${{ secrets.GH_TOKEN }}
